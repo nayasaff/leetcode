@@ -1,4 +1,5 @@
 from collections import defaultdict
+from utils.data_structure import *
 
 """
 If interviews are concatenation of n time, 
@@ -89,25 +90,119 @@ def longest_common_prefix(strs : list[str]) -> str :
     return prefix
 
 
-def group_anagrams(strs: list[str]) -> list[list[str]]:
 
-    hash_set = {}
-    result : list[list[str]] = []
+def remove_element(nums: list[int], val: int) -> int:
 
-    for s in strs :
+    right_pointer = len(nums) -1
+    left_pointer = 0
 
-        sorted_str =  "".join(sorted(s)) 
 
-        if hash_set.get(sorted_str ) is not None : 
+    while right_pointer >= left_pointer :
+        if nums[left_pointer] == val and nums[right_pointer] != val:
+            temp = nums[right_pointer]
+            nums[right_pointer] = nums[left_pointer]
+            nums[left_pointer] = temp
 
-            hash_set[sorted_str].append(s)
-        else : 
-            hash_set[sorted_str] = [s]
+
+        elif nums[right_pointer] == val  and nums[left_pointer] == val :
+            right_pointer -=1
+        else :
+            left_pointer +=1
 
     
-    for val in hash_set.values() : 
-        result.append(val)
 
-    return result
 
+    return left_pointer
         
+
+"""
+For space complexity o(1) use Boyer-Moore Voting Algorithm
+When we see the candidate, we increment the count; otherwise, we decrement it. 
+When the count reaches 0, we pick a new candidate. Since the majority element appears more than half the time, 
+it will survive this elimination process and remain as the final candidate.
+"""
+def majority_element(nums: list[int]) -> int :
+
+    hash_set = {}
+
+    for n in nums : 
+
+        hash_set[n] = hash_set.get(n, 0) + 1
+
+
+    for key, value in hash_set.items(): 
+
+        if value > len(nums) / 2 :
+            return key
+
+    return
+
+
+"""
+Other solution is to use linked list (chaining) to make it o(1) for look up
+"""
+class MyHashSet:
+    array = []
+    def __init__(self):
+        self.array = [] 
+
+    def add(self, key: int) -> None:        
+        if not self.contains(key) :
+            self.array.append(key)
+
+    def remove(self, key: int) -> None:
+        if self.contains(key) :
+            self.array.remove(key)
+
+    def contains(self, key: int) -> bool:
+        key_exist = False
+        for n in self.array :
+            if n == key :
+                key_exist = True
+                break
+        return key_exist
+
+class MyHashMap:
+
+    def __init__(self):
+        self.array = [ListNode() for i in range(1000)]
+
+    def put(self, key: int, value: int) -> None:
+        
+        index = key % len(self.array)
+
+        curr = self.array[index]
+
+        while curr.next : 
+            if curr.next.key == key :
+                curr.next.value = value
+                return
+            curr = curr.next
+        curr.next = ListNode(key, value)
+      
+
+    def get(self, key: int) -> int:
+        index = key % len(self.array)
+
+        curr = self.array[index].next
+
+        while curr : 
+            if curr.key == key :
+                return curr.value
+            curr = curr.next
+
+        return -1
+
+    def remove(self, key: int) -> None:
+        index = key % len(self.array)
+
+        curr = self.array[index]
+
+        while curr and curr.next : 
+            # Stop at before pointer
+            if curr.next.key == key :
+                curr.next = curr.next.next
+                return
+            curr = curr.next
+
+

@@ -31,3 +31,9 @@ class PriorityQueue:
     
     def __len__(self):
         return len(self.heap)
+
+class ListNode:
+    def __init__(self,key =0,  value=0, next=None):
+        self.key = key
+        self.value = value
+        self.next = next

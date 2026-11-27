@@ -52,21 +52,57 @@ def test_longest_common_prefix() :
     assert longest_common_prefix(["flower", "flow", "flight"]) == "fl"
     assert longest_common_prefix(["dog", "racecar", "car"]) == ""
 
-def test_group_anagrams():
-  normalize = lambda groups: sorted(sorted(group) for group in groups)
-
-  result = group_anagrams(["eat", "tea", "tan", "ate", "nat", "bat"])
-
-  assert normalize(result) == normalize([
-      ["eat", "tea", "ate"],
-      ["tan", "nat"],
-      ["bat"],
-  ])
-
-  assert group_anagrams([""]) == [['']]
-  assert group_anagrams(["a"]) == [["a"]]
 
 
+
+def test_remove_element() :
+    nums = [3,2,2,3]
+    val = 3
+    result = remove_element(nums, val)
+
+    assert result == 2
+
+    nums2 = [0,1,2,2,3,0,4,2]
+    val2 = 2
+
+    result2 = remove_element(nums2, val2)
+    assert result2 ==  5
+
+
+def test_majority_element() : 
+    nums = [3,2,3]
+    result = majority_element(nums)
+    assert result == 3
+
+    nums2 = [2,2,1,1,1,2,2]
+    result2 = majority_element(nums2)
+    assert result2 ==  2
+
+def test_hash_set():
+    # 1. Example sequence
+    my_hash_set = MyHashSet()
+    my_hash_set.add(1)      
+    my_hash_set.add(2)          
+    assert my_hash_set.contains(1) is True
+    assert my_hash_set.contains(3) is False
+    my_hash_set.add(2)          # duplicate should be ignored; set = [1, 2]
+    assert my_hash_set.contains(2) is True
+    my_hash_set.remove(2)       # set = [1]
+    assert my_hash_set.contains(2) is False
+    assert my_hash_set.contains(1) is True
+
+def test_hash_map():
+    # 1. Example sequence
+    my_hash_map = MyHashMap()
+    my_hash_map.put(1, 1)  
+    my_hash_map.put(2, 2)  
+    assert my_hash_map.get(1) == 1
+    assert my_hash_map.get(3) == -1
+    my_hash_map.put(2, 1)     
+    assert my_hash_map.get(2) == 1
+    my_hash_map.remove(2)    
+    assert my_hash_map.get(2) == -1
+    assert my_hash_map.get(1) == 1
 
 
 if __name__ == "__main__":
@@ -75,4 +111,10 @@ if __name__ == "__main__":
     test_valid_anagram()
     test_two_sum()
     test_longest_common_prefix()
-    test_group_anagrams()
+    test_remove_element()
+    test_majority_element()
+    test_hash_set()
+    test_hash_map()
+
+
+# Command python3 array/easy/test_array_solution.py
