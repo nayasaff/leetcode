@@ -242,6 +242,110 @@ def decode(s : str) -> list[str] :
         i = word_end # skip i to new word
 
     return result
-        
-        
-        
+
+def product_except_self(nums: list[int]) -> list[int]:
+    product = 1
+    zeroes_count = 0
+
+    for n in nums : 
+        if n == 0 :
+            zeroes_count +=1
+            continue
+        product *=n
+
+    answer = []
+
+    for n in nums : 
+        if zeroes_count > 1 :
+            answer.append(0)
+        elif zeroes_count > 0 and n != 0 :
+            answer.append(0)
+        elif  n == 0:
+            answer.append(product) 
+        else :
+            answer.append(product // n)
+
+    return answer
+
+
+def longest_consecutive(nums: list[int]) -> int:
+    if(len(nums) == 0)  :
+        return 0
+
+    hash_set = {}
+    longest_sequence = 1
+
+    for n in nums : 
+        hash_set[n] = n
+
+    for n in hash_set.values() : 
+   
+
+        if hash_set.get(n -1, None) is None :
+            next_number = n + 1
+            current_length = 1
+            while next_number in hash_set :
+
+                if hash_set.get(next_number, None) is not None :
+                    current_length += 1
+    
+                next_number += 1 
+
+            longest_sequence = current_length if current_length > longest_sequence else longest_sequence
+
+    return longest_sequence
+
+
+"""
+Time complexity o(n^2), space complexity o(n^2), alternative use 3 hash sets instead of nested hash sets
+"""
+def is_valid_sudoku(board: list[list[str]]) -> bool:
+
+    hash_set = {}
+
+    for i in range(len(board)) :
+
+        for j in range(len(board[i])) :
+            value = board[i][j]
+
+            if value.strip().isdigit() and not 1 <= int(value) <= 9:
+                return False
+            elif value.strip().isdigit() and  1 <= int(value) <= 9 :
+                sub_value = (i // 3) * 3 + (j // 3)
+                if value in hash_set :
+                    rows = hash_set[value]['row']
+                    cols = hash_set[value]['col']
+                    subs = hash_set[value]['sub']
+
+                    if i in cols :
+                        return False
+                    if j in rows :
+                        return False
+                    if sub_value in subs :
+                        return False
+                    else :
+                        rows.add(j)
+                        cols.add(i)
+                        subs.add(sub_value)
+                        hash_set[value] = {"row" : rows, "col" : cols, "sub" : subs}
+                else : 
+                    hash_set[value] = {
+                        "row" : {j}, "col" : {i}, "sub" : {sub_value}
+                    }
+            else : 
+                continue
+
+    return True
+            
+
+            
+
+def max_profit( prices: list[int]) -> int:
+
+    profit = 0
+
+    for i in range(len(prices) -1) :
+        if prices[i + 1] > prices[i] :
+            profit += (prices[i + 1] - prices[i])
+
+    return profit 
