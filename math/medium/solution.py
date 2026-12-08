@@ -19,5 +19,3 @@ def reverse( x):
 
         x = int(x / 10)
     return result
-
-print(reverse(-123))

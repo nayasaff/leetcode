@@ -46,8 +46,7 @@ def minWindowSubstring( s, t):
                 map_dict[s[l]] += 1
 
             substring = s[l : r + 1]
-            print("substring ", substring)
-            print("map ", map_dict)
+
             minimum_substring = substring if substring < minimum_substring or minimum_substring != "" else minimum_substring
 
 
