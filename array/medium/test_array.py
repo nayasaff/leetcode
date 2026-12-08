@@ -104,6 +104,8 @@ def test_max_profit():
     assert max_profit([1, 2, 3, 4, 5]) == 4
     assert max_profit([]) == 0
 
+
+
 if __name__ == "__main__":
     test_group_anagrams()
     test_sort_array()

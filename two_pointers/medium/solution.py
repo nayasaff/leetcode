@@ -90,4 +90,24 @@ def reverse(nums : list[int],  left : int, right : int) :
         left +=1
         right -=1
 
+
+def max_area(height: list[int]) -> int:
+
+    max_area = 0
+    start = 0
+    end = len(height) - 1
+
+    while start < end :
+
+        new_max = min(height[start], height[end]) * (end - start)
+
+        if new_max > max_area :
+            max_area = new_max
+
+        if height[start] > height[end] :
+            end -=1
+        else :
+            start +=1
+    return max_area
+
 #PYTHONPATH=. python3 two_pointers/medium/test_solution.py

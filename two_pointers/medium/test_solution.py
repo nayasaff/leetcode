@@ -41,8 +41,15 @@ def test_rotate() :
     rotate(nums, 2)
     assert nums == [5, 6, 1, 2, 3, 4]
 
+def test_max_area():
+    assert max_area([1, 8, 6, 2, 5, 4, 8, 3, 7]) == 49
+    assert max_area([1, 1]) == 1
+    assert max_area([4, 3, 2, 1, 4]) == 16
+    assert max_area([]) == 0
+
 
 if __name__ == "__main__":
     test_two_sum()
     test_three_sum()
     test_rotate()
+    test_max_area()

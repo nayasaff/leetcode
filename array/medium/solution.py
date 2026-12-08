@@ -349,3 +349,5 @@ def max_profit( prices: list[int]) -> int:
             profit += (prices[i + 1] - prices[i])
 
     return profit 
+
+
